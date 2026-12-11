@@ -8,6 +8,7 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	. "pdv/tipos"
 	"sort"
 	"strconv"
 	"strings"
@@ -17,36 +18,6 @@ import (
 const (
 	BASE_URL = "https://open.mykeeta.com/api/open"
 )
-
-type contentType struct {
-	JSON string
-}
-
-var ContentType = contentType{
-	JSON: "application/json",
-}
-
-type orderStatus struct {
-	CFM string
-	RTP string
-	DSP string
-}
-
-var OrderStatus = orderStatus{
-	CFM: "confirm",
-	RTP: "prepare",
-	DSP: "dispatched",
-}
-
-type grantType struct {
-	AUTHORIZATION_CODE string
-	REFRESH_TOKEN      string
-}
-
-var GrantType = grantType{
-	AUTHORIZATION_CODE: "authorization_code",
-	REFRESH_TOKEN:      "refresh_token",
-}
 
 type ClienteHttp struct {
 	HTTPClient *http.Client
@@ -188,7 +159,7 @@ func (c *ClienteHttp) F_Post_OrderStatus(intAppId int64, strAppSecret, strAccess
 	return c.f_Post_Assinado(strEndpoint, intAppId, strAppSecret, strAccessToken, mapParams)
 }
 
-func (c *ClienteHttp) fPost_Token(strGrantType string, intAppId int64, strAppSecret, strAuthCode, strRefreshToken string) (strRespBody string, intRespStatus int, err error) {
+func (c *ClienteHttp) f_Post_Token(strGrantType string, intAppId int64, strAppSecret, strAuthCode, strRefreshToken string) (strRespBody string, intRespStatus int, err error) {
 	strEndpoint := fmt.Sprintf("%s/base/oauth/token", BASE_URL)
 
 	mapParams := map[string]any{
@@ -205,7 +176,7 @@ func (c *ClienteHttp) fPost_Token(strGrantType string, intAppId int64, strAppSec
 }
 
 func (c *ClienteHttp) F_Post_RefreshToken(intAppId int64, strAppSecret, strRefreshToken string) (strRespBody string, intRespStatus int, err error) {
-	return c.fPost_Token(GrantType.REFRESH_TOKEN, intAppId, strAppSecret, "", strRefreshToken)
+	return c.f_Post_Token(GrantType.REFRESH_TOKEN, intAppId, strAppSecret, "", strRefreshToken)
 }
 
 func (c *ClienteHttp) F_Post_Merchants(intAppId int64, strAppSecret, strAccessToken string, intPageNum, intPageSize int) (strRespBody string, intRespStatus int, err error) {

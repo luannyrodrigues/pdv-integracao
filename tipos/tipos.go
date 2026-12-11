@@ -24,6 +24,12 @@ var OrderStatus = orderStatus{
 	DSP: "dispatch",
 }
 
+var OrderStatusKeeta = orderStatus{
+	CFM: "confirm",
+	RTP: "prepare",
+	DSP: "dispatched",
+}
+
 type grantType struct {
 	CLIENT_CREDENTIALS string
 	AUTHORIZATION_CODE string
