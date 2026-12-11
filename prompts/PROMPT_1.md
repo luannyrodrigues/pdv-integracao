@@ -1,0 +1,3 @@
+ifood.go é uma biblioteca de funções para integração de um sistema PDV com a API do iFood. Use esse código como base para gerar uma biblioteca equivalente para integração com a API de uma plataforma semelhante, a Keeta. Acesse e leia a documentação no link <https://api-docs.mykeeta.com/apis/standard/order/endpoints> e gere o código em keeta.go. Se atente aos padrões do desenvolvedor que programou main.go, observe nomenclaturas, constantes, organização das funções, etc.
+
+Trabalhe como um engenheiro de software, gere apenas funções equivalentes às que existem em main.go, não invente nada que não está na documentação.
